@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PDF Pocket Pro</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div>
+      <h1>PDF Pocket Pro</h1>
+      <p>Sign, write, preview, undo, and download PDFs.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>1. Upload PDF</h2>
+      <input type="file" id="pdfInput" accept="application/pdf" />
+      <p class="hint">Works on mobile and desktop. Best after uploading to GitHub Pages.</p>
+    </section>
+
+    <section class="panel">
+      <h2>2. Choose Page</h2>
+      <div class="pageControls">
+        <button onclick="previousPage()">Previous</button>
+        <button onclick="nextPage()">Next</button>
+        <span id="pageInfo">No PDF loaded</span>
+      </div>
+      <div id="pageButtons" class="pageButtons"></div>
+    </section>
+
+    <section class="panel">
+      <h2>3. Add Signature or Text</h2>
+
+      <div class="formGrid">
+        <label>
+          Type
+          <select id="itemType">
+            <option value="drawnSignature">Hand drawn signature</option>
+            <option value="typedSignature">Typed signature</option>
+            <option value="date">Date</option>
+            <option value="text">Text</option>
+          </select>
+        </label>
+
+        <label>
+          Text style
+          <select id="fontStyle">
+            <option value="helvetica">Clean</option>
+            <option value="times">Formal</option>
+            <option value="courier">Typewriter</option>
+            <option value="bold">Bold</option>
+            <option value="italic">Italic</option>
+          </select>
+        </label>
+      </div>
+
+      <label>
+        Text or typed signature
+        <input id="itemText" value="Signature" placeholder="Write text here" />
+      </label>
+
+      <div class="formGrid three">
+        <label>
+          Size
+          <input id="fontSize" type="number" value="22" />
+        </label>
+
+        <label>
+          Date
+          <input id="dateValue" type="date" />
+        </label>
+
+        <label>
+          Signature size
+          <select id="signatureWidth">
+            <option value="120">Small</option>
+            <option value="170" selected>Medium</option>
+            <option value="230">Large</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="signatureBox">
+        <h3>Draw Signature</h3>
+        <canvas id="signaturePad"></canvas>
+        <div class="buttonRow">
+          <button class="dark" onclick="clearSignaturePad()">Clear Signature</button>
+        </div>
+      </div>
+
+      <p id="status" class="status">Upload a PDF, choose a page, then tap the PDF where you want to place the item.</p>
+
+      <div class="buttonRow">
+        <button onclick="addItem()">Add Selected Item</button>
+        <button onclick="undoLast()">Undo</button>
+        <button class="danger" onclick="clearItems()">Clear All</button>
+        <button class="success" onclick="createPDF()">Create Download</button>
+      </div>
+
+      <a id="downloadLink" class="download">Download Edited PDF</a>
+
+      <div id="itemsList" class="itemsList"></div>
+    </section>
+
+    <section class="panel">
+      <h2>4. PDF Preview</h2>
+      <p class="hint">Tap the page where you want your signature, date, or text.</p>
+      <div id="pdfWrap">
+        <canvas id="pdfCanvas"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
